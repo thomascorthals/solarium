@@ -2,9 +2,9 @@
 
 namespace Solarium\Tests\QueryType\Extract;
 
-use Solarium\Core\Query\Result\QueryType as Result;
 use Solarium\QueryType\Extract\Query as ExtractQuery;
 use Solarium\QueryType\Extract\Result as ExtractResult;
+use Solarium\QueryType\Update\Result;
 use Solarium\Tests\QueryType\Update\AbstractResultTestCase;
 
 class ResultTest extends AbstractResultTestCase
@@ -62,7 +62,7 @@ class ExtractResultDummy extends ExtractResult
     {
         $this->file = 'dummy data';
         $this->fileMetadata = ['foo' => 'bar'];
-        $this->responseHeader = ['status' => 1, 'QTime' => 12];
+        $this->responseHeader = ['rf' => 2, 'status' => 1, 'QTime' => 12];
 
         $this->query = new ExtractQuery();
         $this->query->setFile('/path/to/document.pdf');

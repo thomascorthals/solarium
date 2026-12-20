@@ -30,6 +30,13 @@ class ResultTest extends TestCase
         $this->result = new SpellcheckDummy($this->data, $this->allData, $this->collation);
     }
 
+    public function testGetZkConnected(): void
+    {
+        $this->assertTrue(
+            $this->result->getZkConnected()
+        );
+    }
+
     public function testGetStatus(): void
     {
         $this->assertSame(
@@ -96,6 +103,6 @@ class SpellcheckDummy extends Result
         $this->results = $results;
         $this->all = $all;
         $this->collation = $collation;
-        $this->responseHeader = ['status' => 1, 'QTime' => 12];
+        $this->responseHeader = ['zkConnected' => true, 'status' => 1, 'QTime' => 12];
     }
 }

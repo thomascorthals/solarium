@@ -10,6 +10,7 @@
 namespace Solarium\QueryType\Suggester\Result;
 
 use Solarium\Core\Query\Result\QueryType as BaseResult;
+use Solarium\Core\Query\Result\ZkConnectedTrait;
 use Solarium\Exception\UnexpectedValueException;
 
 /**
@@ -17,6 +18,8 @@ use Solarium\Exception\UnexpectedValueException;
  */
 class Result extends BaseResult implements \IteratorAggregate, \Countable
 {
+    use ZkConnectedTrait;
+
     /**
      * Suggester results.
      */

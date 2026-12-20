@@ -33,6 +33,13 @@ class ResultTest extends TestCase
         $this->result = new TermsDummy($this->data);
     }
 
+    public function testGetZkConnected(): void
+    {
+        $this->assertTrue(
+            $this->result->getZkConnected()
+        );
+    }
+
     public function testGetStatus(): void
     {
         $this->assertSame(
@@ -87,6 +94,6 @@ class TermsDummy extends Result
     public function __construct($results)
     {
         $this->results = $results;
-        $this->responseHeader = ['status' => 1, 'QTime' => 12];
+        $this->responseHeader = ['zkConnected' => true, 'status' => 1, 'QTime' => 12];
     }
 }

@@ -10,6 +10,22 @@ class ResultTest extends AbstractResultTestCase
     {
         $this->result = new UpdateDummy();
     }
+
+    public function testGetReplicationFactorNotPresent(): void
+    {
+        $result = new class() extends UpdateResult {
+            protected bool $parsed = true;
+
+            public function __construct()
+            {
+                $this->responseHeader = ['status' => 1, 'QTime' => 12];
+            }
+        };
+
+        $this->assertNull(
+            $result->getReplicationFactor()
+        );
+    }
 }
 
 class UpdateDummy extends UpdateResult
@@ -18,6 +34,6 @@ class UpdateDummy extends UpdateResult
 
     public function __construct()
     {
-        $this->responseHeader = ['status' => 1, 'QTime' => 12];
+        $this->responseHeader = ['rf' => 2, 'status' => 1, 'QTime' => 12];
     }
 }

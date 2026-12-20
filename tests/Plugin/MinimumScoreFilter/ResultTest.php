@@ -83,7 +83,7 @@ class FilterResultDummy extends Result
         $this->nextcursormark = $nextcursormark;
         $this->documents = $docs;
         $this->components = $components;
-        $this->responseHeader = ['status' => $status, 'QTime' => $queryTime];
+        $this->responseHeader = ['zkConnected' => true, 'status' => $status, 'QTime' => $queryTime];
 
         $this->query = new Query();
         $this->query->setFilterRatio(0.2)->setFilterMode($mode);

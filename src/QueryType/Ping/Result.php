@@ -10,12 +10,15 @@
 namespace Solarium\QueryType\Ping;
 
 use Solarium\Core\Query\Result\QueryType as BaseResult;
+use Solarium\Core\Query\Result\ZkConnectedTrait;
 
 /**
  * Ping query result.
  */
 class Result extends BaseResult
 {
+    use ZkConnectedTrait;
+
     protected string $status;
 
     /**
@@ -30,17 +33,5 @@ class Result extends BaseResult
         $this->parseResponse();
 
         return $this->status;
-    }
-
-    /**
-     * Return whether the node was connected with ZooKeeper for a distributed request.
-     *
-     * @return bool|null
-     */
-    public function getZkConnected(): ?bool
-    {
-        $this->parseResponse();
-
-        return $this->responseHeader['zkConnected'] ?? null;
     }
 }

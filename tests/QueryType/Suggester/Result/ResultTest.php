@@ -41,6 +41,13 @@ class ResultTest extends TestCase
         $this->result = new SuggesterDummy($this->data, $this->allData);
     }
 
+    public function testGetZkConnected(): void
+    {
+        $this->assertTrue(
+            $this->result->getZkConnected()
+        );
+    }
+
     public function testGetStatus(): void
     {
         $this->assertSame(
@@ -102,6 +109,6 @@ class SuggesterDummy extends Result
     {
         $this->results = $results;
         $this->all = $all;
-        $this->responseHeader = ['status' => 1, 'QTime' => 12];
+        $this->responseHeader = ['zkConnected' => true, 'status' => 1, 'QTime' => 12];
     }
 }

@@ -22,6 +22,7 @@ use Solarium\Component\Result\Suggester\Result as Suggester;
 use Solarium\Component\Result\TermVector\Result as TermVector;
 use Solarium\Core\Query\DocumentInterface;
 use Solarium\Core\Query\Result\QueryType as BaseResult;
+use Solarium\Core\Query\Result\ZkConnectedTrait;
 use Solarium\Exception\UnexpectedValueException;
 
 /**
@@ -46,6 +47,8 @@ use Solarium\Exception\UnexpectedValueException;
  */
 class Result extends BaseResult implements \IteratorAggregate, \Countable
 {
+    use ZkConnectedTrait;
+
     /**
      * Solr numFound.
      *

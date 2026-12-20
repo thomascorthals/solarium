@@ -14,12 +14,22 @@ use Solarium\Core\Query\Result\QueryType as BaseResult;
 /**
  * Update result.
  *
- * An update query only returns a query time and status. Both are accessible
+ * An update query always returns a query time and status. Both are accessible
  * using the methods provided by {@link Solarium\Core\Query\Result\QueryType}.
  *
- * For now this class only exists to distinguish the different result
- * types. It might get some extra behaviour in the future.
+ * In SolrCloud it can also return the achieved replication factor.
  */
 class Result extends BaseResult
 {
+    /**
+     * Return the achieved replication factor.
+     *
+     * @return int|null
+     */
+    public function getReplicationFactor(): ?int
+    {
+        $this->parseResponse();
+
+        return $this->responseHeader['rf'] ?? null;
+    }
 }

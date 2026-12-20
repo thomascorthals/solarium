@@ -225,6 +225,13 @@ abstract class AbstractResultTestCase extends TestCase
         $this->assertSame($this->docs, $docs);
     }
 
+    public function testGetZkConnected(): void
+    {
+        $this->assertTrue(
+            $this->result->getZkConnected()
+        );
+    }
+
     public function testGetStatus(): void
     {
         $this->assertSame(
@@ -301,7 +308,7 @@ class SelectDummy extends Result
         $this->nextcursormark = $nextcursormark;
         $this->documents = $docs;
         $this->components = $components;
-        $this->responseHeader = ['status' => $status, 'QTime' => $queryTime];
+        $this->responseHeader = ['zkConnected' => true, 'status' => $status, 'QTime' => $queryTime];
     }
 }
 

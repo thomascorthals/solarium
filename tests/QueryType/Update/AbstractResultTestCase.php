@@ -3,11 +3,19 @@
 namespace Solarium\Tests\QueryType\Update;
 
 use PHPUnit\Framework\TestCase;
-use Solarium\Core\Query\Result\QueryType as Result;
+use Solarium\QueryType\Update\Result;
 
 abstract class AbstractResultTestCase extends TestCase
 {
     protected Result $result;
+
+    public function testGetReplicationFactor(): void
+    {
+        $this->assertSame(
+            2,
+            $this->result->getReplicationFactor()
+        );
+    }
 
     public function testGetStatus(): void
     {
